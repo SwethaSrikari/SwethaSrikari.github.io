@@ -850,3 +850,19 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
 @media (max-width: 720px) {
   .collection-grid { grid-template-columns: 1fr; }
 }
+
+/* Projects are now part of the About page. */
+#projects { scroll-margin-top: 28px; }
+.home-project-title { display: block; }
+.home-project-description {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.home-projects > a:hover { text-decoration: none; }
+.home-projects > a:hover .home-project-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
