@@ -1054,3 +1054,19 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
 @media (max-width: 340px) {
   .unified-gallery { grid-template-columns: minmax(0, 1fr); max-width: 260px; }
 }
+
+/* Center the landscape photograph on its own final row. */
+.unified-gallery .gallery-photo.gallery-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+.unified-gallery .gallery-wide .gallery-image-link {
+  width: 100%;
+  max-width: 100%;
+}
+.unified-gallery .gallery-wide figcaption { max-width: 100%; }
+@media (max-width: 760px) {
+  .unified-gallery .gallery-photo.gallery-wide { max-width: 420px; }
+}
