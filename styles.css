@@ -1030,3 +1030,54 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
 @media (max-width: 420px) {
   .vertical-gallery { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Dedicated orientation pages: choose an orientation before seeing photographs. */
+.orientation-links a {
+  display: inline-block;
+  padding: 9px 0 11px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  border-bottom: 1px solid transparent;
+}
+.orientation-links a:hover,
+.orientation-links a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+.orientation-links a:focus-visible {
+  outline: 2px solid var(--brick);
+  outline-offset: 4px;
+}
+
+/* Compact cropped portrait; the biography occupies the complete remaining column. */
+.intro-card {
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  width: 100%;
+  max-width: none;
+}
+.identity-column { width: 100%; max-width: 180px; }
+.portrait-small {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.portrait-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+.about-copy,
+.intro-card .about-copy p {
+  width: 100%;
+  max-width: none;
+}
+.about-copy { min-width: 0; }
+@media (max-width: 760px) {
+  .intro-card { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .identity-column { max-width: 158px; justify-self: center; }
+}
