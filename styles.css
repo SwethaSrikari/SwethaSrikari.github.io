@@ -918,3 +918,45 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   .profile-links { column-gap: 12px; }
   .site-links { gap: 18px; }
 }
+
+
+/* Compact About portrait and links, without reserving an oversized image column. */
+.intro-card {
+  grid-template-columns: minmax(0, 158px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: start;
+}
+.identity-column {
+  width: 100%;
+  max-width: 158px;
+  justify-self: start;
+}
+.portrait-small {
+  width: 100%;
+  max-width: 100%;
+}
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 12px;
+  column-gap: 8px;
+  row-gap: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.profile-links a {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .intro-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .identity-column {
+    max-width: 148px;
+    justify-self: center;
+  }
+}
