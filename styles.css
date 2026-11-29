@@ -999,7 +999,7 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
 
 /* Published photography: uncropped images, optional captions and asset fallback. */
 .leafless-gallery { align-items: start; }
-.leafless-gallery .gallery-wide { grid-column: 1 / -1; }
+.leafless-gallery .gallery-wide { grid-column: auto; }
 .gallery-image-link { display: block; }
 .gallery-image-link img { display: block; width: 100%; height: auto; }
 .gallery-photo figcaption {
@@ -1009,11 +1009,48 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   color: var(--ink);
   text-align: left;
 }
-.collection-cover { width: 100%; background: #e4e3dc; }
-.collection-cover img { width: 100%; height: 100%; object-fit: contain; }
+.collection-cover { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #e4e3dc; }
+.collection-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
 .photo-pending { display: none; }
 .photo-unavailable .gallery-image-link,
 .photo-unavailable > img,
 .photo-unavailable figcaption { display: none; }
 .photo-unavailable > .photo-pending { display: grid; }
 .collection-cover.photo-unavailable > .photo-pending { height: 100%; }
+
+/* Compact, responsive collection galleries; covers crop, photographs do not. */
+.unified-gallery {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(22px, 3vw, 40px);
+  row-gap: clamp(26px, 4vw, 48px);
+  align-items: start;
+}
+.unified-gallery .gallery-image-link,
+.unified-gallery .gallery-photo > img {
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+.unified-gallery .gallery-photo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.unified-gallery .gallery-photo figcaption {
+  max-width: 320px;
+  margin-inline: auto;
+}
+.unified-gallery .gallery-wide { grid-column: auto; }
+@media (max-width: 760px) {
+  .unified-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 3vw, 24px);
+  }
+  .unified-gallery .gallery-photo figcaption { font-size: 13px; }
+}
+@media (max-width: 340px) {
+  .unified-gallery { grid-template-columns: minmax(0, 1fr); max-width: 260px; }
+}
