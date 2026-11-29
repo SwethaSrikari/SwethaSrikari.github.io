@@ -1055,18 +1055,30 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   .unified-gallery { grid-template-columns: minmax(0, 1fr); max-width: 260px; }
 }
 
-/* Center the landscape photograph on its own final row. */
+/* Center the landscape photograph, sized relative to the portrait columns. */
 .unified-gallery .gallery-photo.gallery-wide {
   grid-column: 1 / -1;
-  width: 100%;
-  max-width: 560px;
+  width: 68%;
+  max-width: 700px;
   justify-self: center;
 }
 .unified-gallery .gallery-wide .gallery-image-link {
   width: 100%;
-  max-width: 100%;
+  max-width: none;
+}
+.unified-gallery .gallery-wide .gallery-image-link img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
 }
 .unified-gallery .gallery-wide figcaption { max-width: 100%; }
 @media (max-width: 760px) {
-  .unified-gallery .gallery-photo.gallery-wide { max-width: 420px; }
+  .unified-gallery .gallery-photo.gallery-wide { width: 94%; max-width: 500px; }
 }
+@media (max-width: 340px) {
+  .unified-gallery .gallery-photo.gallery-wide { width: 100%; }
+}
+
+/* Keep the horizontal cover centered while filling its preview frame. */
+.collection-link[href="photos-leafless-branches.html"] .collection-cover img { object-position: center; }
