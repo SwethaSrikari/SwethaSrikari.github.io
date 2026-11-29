@@ -961,96 +961,6 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   }
 }
 
-/* Orientation choices within individual photo collections. */
-.orientation-gallery {
-  position: relative;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-.orientation-visually-hidden,
-.orientation-gallery > .orientation-choice {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-.orientation-options {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin: 0 0 clamp(24px, 4vw, 46px);
-  border-bottom: 1px solid var(--line);
-}
-.orientation-options label {
-  display: block;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-  text-transform: none;
-  padding: 9px 0 11px;
-  border-bottom: 1px solid transparent;
-  cursor: pointer;
-}
-.orientation-options label:hover { color: var(--ink); }
-#orientation-horizontal:checked ~ .orientation-options label[for="orientation-horizontal"],
-#orientation-vertical:checked ~ .orientation-options label[for="orientation-vertical"] {
-  color: var(--ink);
-  border-bottom-color: currentColor;
-}
-#orientation-horizontal:focus-visible ~ .orientation-options label[for="orientation-horizontal"],
-#orientation-vertical:focus-visible ~ .orientation-options label[for="orientation-vertical"] {
-  outline: 2px solid var(--brick);
-  outline-offset: 4px;
-}
-.orientation-gallery > .orientation-panel { display: none; }
-#orientation-horizontal:checked ~ .horizontal-gallery,
-#orientation-vertical:checked ~ .vertical-gallery { display: grid; }
-.horizontal-gallery .gallery-placeholder { aspect-ratio: 4 / 3; }
-.vertical-gallery .gallery-placeholder { aspect-ratio: 3 / 4; }
-.vertical-gallery {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(24px, 4vw, 54px);
-}
-@media (max-width: 760px) {
-  .vertical-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .horizontal-gallery { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 420px) {
-  .vertical-gallery { grid-template-columns: minmax(0, 1fr); }
-}
-
-
-/* Dedicated orientation pages: choose an orientation before seeing photographs. */
-.orientation-links a {
-  display: inline-block;
-  padding: 9px 0 11px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-  border-bottom: 1px solid transparent;
-}
-.orientation-links a:hover,
-.orientation-links a[aria-current="page"] {
-  color: var(--ink);
-  border-bottom-color: currentColor;
-}
-.orientation-links a:focus-visible {
-  outline: 2px solid var(--brick);
-  outline-offset: 4px;
-}
-
 /* Compact cropped portrait; the biography occupies the complete remaining column. */
 .intro-card {
   grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
@@ -1081,3 +991,8 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   .intro-card { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .identity-column { max-width: 158px; justify-self: center; }
 }
+
+/* Single mixed-orientation gallery in each collection. */
+.unified-gallery .gallery-placeholder { aspect-ratio: 4 / 3; }
+.unified-gallery .gallery-placeholder.placeholder-portrait { aspect-ratio: 3 / 4; }
+.unified-gallery .gallery-photo img { display: block; width: 100%; height: auto; object-fit: contain; }
