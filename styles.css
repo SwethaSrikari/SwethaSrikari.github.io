@@ -680,3 +680,93 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Photobook-inspired editorial template. Existing content and editor functionality
+   are retained; the public-page design overrides the previous visual theme. */
+:root {
+  --ink: #282925;
+  --muted: #60605a;
+  --paper: #f8f9f4;
+  --paper-end: #f8f9f4;
+  --paper-strong: #f8f9f4;
+  --line: #dedfd7;
+  --forest: #454640;
+  --brick: #70443d;
+  --body-text: #282925;
+  --header-bg: #f8f9f4;
+  --chip-bg: transparent;
+  --shadow: none;
+  --gutter: clamp(22px, 5vw, 76px);
+  --page: 1120px;
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a:hover { color: var(--brick); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brick); outline-offset: 5px; }
+img { display: block; max-width: 100%; height: auto; }
+img[hidden] { display: none; }
+p { margin: 0 0 1.05em; line-height: 1.75; }
+h1, h2, h3 { font-weight: 400; line-height: 1.25; margin: 0; letter-spacing: -.025em; }
+.site-header { position: static; padding: 0; background: var(--paper); backdrop-filter: none; border-bottom: 1px solid var(--line); }
+.site-header-inner { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 25px var(--gutter); display: flex; justify-content: flex-end; align-items: center; }
+.site-links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(20px, 3vw, 42px); }
+.site-links a { display: block; flex: none; min-height: 0; font-size: 14px; text-decoration: none; line-height: 1.6; padding: 5px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; }
+.site-links a[aria-current="page"], .site-links a:hover { background: transparent; border-bottom-color: currentColor; }
+main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); padding: clamp(42px, 7vw, 90px) var(--gutter) clamp(68px, 9vw, 130px); margin: 0 auto; }
+.home-hero { margin: 0; padding: 0; }
+.hero-copy { width: 100%; margin: 0; }
+.hero-copy h1 { font-size: clamp(31px, 4.1vw, 52px); margin: 0 0 clamp(30px, 5vw, 64px); }
+.hero-copy h1 strong, .hero-copy h1 .name-rest { font-weight: 400; color: inherit; }
+.intro-card { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(32px, 6.5vw, 92px); align-items: start; }
+.identity-column { display: block; min-width: 0; }
+.portrait-small { display: block; width: 100%; max-width: 430px; aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.portrait-small img, .photo-card img { position: static; inset: auto; width: 100%; height: auto; object-fit: contain; object-position: center; }
+.profile-links { display: grid; gap: 4px; margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.profile-links div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 10px; white-space: normal; }
+.profile-links span { color: #89897f; }
+.profile-links a { text-decoration: underline; text-underline-offset: 4px; }
+.about-copy { min-width: 0; max-width: 640px; }
+.intro-card p { font-size: inherit; color: var(--ink); margin-bottom: 1.05em; }
+.about-copy p:last-child { margin-bottom: 0; }
+.closing-strip { display: block; width: 100%; margin: clamp(35px, 5vw, 60px) 0 0; padding: 0; border: 0; color: var(--muted); font-size: 15px; }
+.closing-strip p { margin: 0; }
+.home-projects { display: block; width: 100%; margin: clamp(48px, 7vw, 92px) 0 0; padding: clamp(26px, 4vw, 46px) 0 0; border-top: 1px solid var(--line); }
+.home-projects h2 { font-size: clamp(25px, 3vw, 34px); font-weight: 400; margin-bottom: 24px; }
+.home-projects > a { display: block; padding: 21px 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.85vw, 21px); text-decoration: none; max-width: 850px; }
+.home-projects > a:hover, .project-card:hover strong { color: var(--brick); text-decoration: underline; text-underline-offset: 4px; }
+.project-page-list { width: 100%; max-width: 900px; margin: 0; padding: 0; }
+.project-list { display: block; }
+.project-card { display: block; padding: clamp(25px, 4vw, 43px) 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; text-decoration: none; }
+.project-card:first-child { padding-top: 0; }
+.project-card strong { display: block; max-width: 780px; font-size: clamp(23px, 3vw, 35px); font-weight: 400; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: break-word; }
+.project-card p { margin: 12px 0 0; max-width: 690px; color: var(--muted); font-size: 16px; }
+.photo-blog { display: grid; width: 100%; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(30px, 5vw, 70px); row-gap: clamp(38px, 6vw, 84px); align-items: start; }
+.photo-post { display: block; min-width: 0; margin: 0; }
+.photo-card { display: block; width: 100%; margin: 0; aspect-ratio: auto; padding: 0; background: none; border: 0; border-radius: 0; cursor: inherit; }
+.photo-post h2 { margin: 13px 0 0; font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--ink); letter-spacing: 0; }
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .site-header-inner { justify-content: flex-start; padding-top: 17px; padding-bottom: 17px; }
+  .site-links { justify-content: flex-start; }
+  .intro-card { grid-template-columns: 1fr; gap: 30px; }
+  .portrait-small { width: 100%; max-width: 430px; }
+  .about-copy { max-width: 100%; }
+  .photo-blog { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+@media print {
+  :root { --paper: white; --gutter: 0px; }
+  .site-header { display: none; }
+  main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) { padding: 0; }
+  .photo-post, .project-card { break-inside: avoid; }
+}
