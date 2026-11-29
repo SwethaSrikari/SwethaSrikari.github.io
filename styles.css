@@ -866,3 +866,55 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* Responsive alignment across phones, tablets, laptops and large displays. */
+.identity-column {
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
+}
+.portrait-small { width: 100%; margin-inline: auto; }
+.profile-links {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 5px;
+  text-align: center;
+  width: 100%;
+}
+.profile-links a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 3px 0;
+  line-height: 1.6;
+}
+.site-links { max-width: 100%; }
+.hero-copy h1, .home-project-title, .home-project-description,
+.collection-link h2, .gallery-title { overflow-wrap: anywhere; }
+.about-copy { max-width: 70ch; }
+.intro-card { max-width: none; }
+@media (min-width: 1600px) {
+  :root { --page: 1240px; }
+  .intro-card { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .intro-card { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4.5vw, 46px); }
+  .profile-links { column-gap: 12px; }
+}
+@media (max-width: 760px) {
+  :root { --gutter: clamp(16px, 5vw, 36px); }
+  .site-header-inner { justify-content: center; padding-block: 16px; }
+  .site-links { justify-content: center; gap: clamp(18px, 6vw, 36px); }
+  .site-links a { padding: 8px 0; }
+  .intro-card { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .identity-column { max-width: min(100%, 430px); }
+  .about-copy { max-width: none; }
+  .collection-grid, .photo-blog { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy h1 { line-height: 1.16; }
+}
+@media (max-width: 360px) {
+  .profile-links { column-gap: 12px; }
+  .site-links { gap: 18px; }
+}
