@@ -1084,9 +1084,6 @@ main:has(> .home-hero), main:has(> .project-page-list), main:has(> .photo-blog) 
 /* Keep the horizontal cover centered while filling its preview frame. */
 .collection-link[href="photos-leafless-branches.html"] .collection-cover img { object-position: center; }
 
-/* Balanced mixed orientation favourites gallery. */
-.favourites-gallery .favourite-portrait .gallery-image-link, .favourites-gallery .favourite-portrait figcaption { max-width: 230px; }
-.favourites-gallery .favourite-landscape .gallery-image-link, .favourites-gallery .favourite-landscape figcaption { max-width: 340px; }
+/* Favourites shares the same portrait and landscape sizing as the leafless gallery. */
 .favourites-gallery .gallery-photo figcaption { overflow-wrap: anywhere; }
 .collection-link[href="photos-my-favourites.html"] .collection-cover img { object-position: center bottom; }
-@media (max-width: 760px) { .favourites-gallery .favourite-portrait .gallery-image-link, .favourites-gallery .favourite-portrait figcaption { max-width: 100%; } }
